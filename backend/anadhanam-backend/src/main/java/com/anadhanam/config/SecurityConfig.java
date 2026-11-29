@@ -60,11 +60,19 @@ public class SecurityConfig {
             .authorizeHttpRequests(auth -> auth
                 .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
                 .requestMatchers(
-                    "/api/health",
-                    "/api/auth/register",
-                    "/api/auth/login"
-                ).permitAll()
-                .anyRequest().authenticated()
+    "/",
+    "/index.html",
+    "/css/**",
+    "/js/**",
+    "/assets/**",
+    "/pages/**",
+    "/login.html",
+    "/register.html",
+    "/api/health",
+    "/api/auth/register",
+    "/api/auth/login"
+).permitAll()
+.anyRequest().authenticated()
             )
             .addFilterBefore(
                 jwtAuthenticationFilter,

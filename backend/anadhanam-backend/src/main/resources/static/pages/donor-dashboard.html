@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anadhanam | Donor Dashboard</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">🌱 Anadhanam</div>
+        <nav>
+            <a href="../index.html">Home</a>
+            <a href="#" id="logoutButton">Logout</a>
+        </nav>
+    </header>
+
+    <section class="about">
+        <h2>Donor Dashboard</h2>
+        <p>Welcome! Share surplus food with people in need.</p>
+
+        <h3>Create Food Donation</h3>
+
+        <form id="donationForm">
+
+            <input type="text" id="foodName"
+                   placeholder="Food Name" required><br><br>
+
+            <textarea id="foodDescription"
+                      placeholder="Food Description" required></textarea><br><br>
+
+            <input type="number" id="quantity"
+                   placeholder="Quantity" min="1" required><br><br>
+
+            <input type="text" id="quantityUnit"
+                   placeholder="Unit (plates, kg, packets)" required><br><br>
+
+            <input type="text" id="foodType"
+                   placeholder="Food Type" required><br><br>
+
+            <input type="datetime-local" id="preparedAt" required><br><br>
+
+            <input type="datetime-local" id="expiryAt" required><br><br>
+
+            <textarea id="pickupAddress"
+                      placeholder="Pickup Address" required></textarea><br><br>
+
+            <button type="submit" class="primary-button">
+                Submit Donation
+            </button>
+
+            <p id="message"></p>
+        </form>
+
+        <h3>My Donations</h3>
+        <div id="donationList"></div>
+
+    </section>
+    <script src="../js/donor.js"></script>
+</body>
+</html>

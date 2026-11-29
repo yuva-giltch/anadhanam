@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anadhanam | Register</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">🌱 Anadhanam</div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="login.html">Login</a>
+        </nav>
+    </header>
+
+    <section class="about">
+        <h2>Join the Anadhanam Community</h2>
+
+        <form id="registerForm">
+
+            <input type="text" id="fullName"
+                   placeholder="Full Name" required><br><br>
+
+            <input type="email" id="email"
+                   placeholder="Email Address" required><br><br>
+
+            <input type="password" id="password"
+                   placeholder="Password" required><br><br>
+
+            <input type="text" id="phoneNumber"
+                   placeholder="Phone Number" required><br><br>
+
+            <input type="text" id="organizationName"
+                   placeholder="Organization Name"><br><br>
+
+            <select id="role" required>
+                <option value="">Select Your Role</option>
+                <option value="DONOR">Food Donor</option>
+                <option value="NGO">NGO</option>
+                <option value="VOLUNTEER">Volunteer</option>
+            </select><br><br>
+
+            <button type="submit" class="primary-button">
+                Register
+            </button>
+
+            <p id="message"></p>
+
+        </form>
+    </section>
+    <script src="js/auth.js"></script>
+</body>
+</html>
+
