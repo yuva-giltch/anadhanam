@@ -3,29 +3,55 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Volunteer Dashboard - Anadhanam</title>
+    <title>Anadhanam | Volunteer Dashboard</title>
     <link rel="stylesheet" href="../css/style.css">
 </head>
-<body>
+<body class="dashboard-page">
 
-    <header>
-        <h1>Anadhanam - Volunteer Dashboard</h1>
-        <button id="logoutButton">Logout</button>
+    <header class="dashboard-header">
+        <a href="../index.html" class="logo">🥗 Anadhanam</a>
+
+        <nav>
+            <a href="../index.html">Home</a>
+            <a href="#" id="logoutButton" class="logout-link">Logout ↗</a>
+        </nav>
     </header>
 
-    <main>
-        <h2>Welcome, Volunteer!</h2>
-        <p>Help deliver surplus food to people in need.</p>
+    <main class="dashboard-container">
 
-        <h2>My Assigned Pickups</h2>
+        <section class="dashboard-welcome">
+            <div>
+                <span class="dashboard-tag">VOLUNTEER DASHBOARD</span>
+                <h1>Welcome, Food Hero! 💚</h1>
+                <p>
+                    Your time and kindness make a difference.
+                    Collect food donations and deliver hope to those in need.
+                </p>
+            </div>
 
-        <div id="assignedDonations">
-            Loading assigned donations...
-        </div>
+            <div class="welcome-illustration">🚴</div>
+        </section>
 
-        <p id="message"></p>
+        <section class="dashboard-section">
+            <div class="section-heading">
+                <div>
+                    <span class="dashboard-tag">YOUR TASKS</span>
+                    <h2>My Assigned Pickups</h2>
+                    <p>Track your assigned donations and update delivery progress.</p>
+                </div>
+                <span>📦</span>
+            </div>
+
+            <div id="assignedDonations" class="donation-list">
+                Loading assigned donations...
+            </div>
+        </section>
+
+        <p id="message" class="dashboard-message"></p>
+
     </main>
 
     <script src="../js/volunteer.js"></script>
+
 </body>
 </html>

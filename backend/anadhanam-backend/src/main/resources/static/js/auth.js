@@ -80,6 +80,15 @@ document.addEventListener("DOMContentLoaded", function () {
 
                     message.textContent = "Login successful!";
                     message.style.color = "green";
+                    setTimeout(() => {
+    if (result.role === "DONOR") {
+        window.location.href = "/pages/donor-dashboard.html";
+    } else if (result.role === "NGO") {
+        window.location.href = "/pages/ngo-dashboard.html";
+    } else if (result.role === "VOLUNTEER") {
+        window.location.href = "/pages/volunteer-dashboard.html";
+    }
+}, 1000);
 
                 } else {
                     message.textContent =
