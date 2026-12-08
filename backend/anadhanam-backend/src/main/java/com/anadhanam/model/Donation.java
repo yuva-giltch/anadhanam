@@ -2,6 +2,7 @@ package com.anadhanam.model;
 
 import software.amazon.awssdk.enhanced.dynamodb.mapper.annotations.DynamoDbBean;
 import software.amazon.awssdk.enhanced.dynamodb.mapper.annotations.DynamoDbPartitionKey;
+import software.amazon.awssdk.enhanced.dynamodb.mapper.annotations.DynamoDbIgnore;
 
 @DynamoDbBean
 public class Donation {
@@ -10,6 +11,8 @@ public class Donation {
     private String donorEmail;
     private String foodName;
     private String foodDescription;
+    private String foodImageKey;
+    private String foodImageUrl;
     private int quantity;
     private String quantityUnit;
     private String foodType;
@@ -22,6 +25,7 @@ public class Donation {
     private String claimedAt;
     private String assignedVolunteerEmail;
     private String pickupStatus;
+
     public Donation() {
     }
 
@@ -56,6 +60,23 @@ public class Donation {
 
     public void setFoodDescription(String foodDescription) {
         this.foodDescription = foodDescription;
+    }
+
+    public String getFoodImageKey() {
+        return foodImageKey;
+    }
+
+    public void setFoodImageKey(String foodImageKey) {
+        this.foodImageKey = foodImageKey;
+    }
+
+    @DynamoDbIgnore
+    public String getFoodImageUrl() {
+        return foodImageUrl;
+    }
+
+    public void setFoodImageUrl(String foodImageUrl) {
+        this.foodImageUrl = foodImageUrl;
     }
 
     public int getQuantity() {
@@ -121,35 +142,36 @@ public class Donation {
     public void setCreatedAt(String createdAt) {
         this.createdAt = createdAt;
     }
+
     public String getClaimedByNgoEmail() {
-    return claimedByNgoEmail;
-}
+        return claimedByNgoEmail;
+    }
 
-public void setClaimedByNgoEmail(String claimedByNgoEmail) {
-    this.claimedByNgoEmail = claimedByNgoEmail;
-}
+    public void setClaimedByNgoEmail(String claimedByNgoEmail) {
+        this.claimedByNgoEmail = claimedByNgoEmail;
+    }
 
-public String getClaimedAt() {
-    return claimedAt;
-}
+    public String getClaimedAt() {
+        return claimedAt;
+    }
 
-public void setClaimedAt(String claimedAt) {
-    this.claimedAt = claimedAt;
-}
+    public void setClaimedAt(String claimedAt) {
+        this.claimedAt = claimedAt;
+    }
 
-public String getAssignedVolunteerEmail() {
-    return assignedVolunteerEmail;
-}
+    public String getAssignedVolunteerEmail() {
+        return assignedVolunteerEmail;
+    }
 
-public void setAssignedVolunteerEmail(String assignedVolunteerEmail) {
-    this.assignedVolunteerEmail = assignedVolunteerEmail;
-}
+    public void setAssignedVolunteerEmail(String assignedVolunteerEmail) {
+        this.assignedVolunteerEmail = assignedVolunteerEmail;
+    }
 
-public String getPickupStatus() {
-    return pickupStatus;
-}
+    public String getPickupStatus() {
+        return pickupStatus;
+    }
 
-public void setPickupStatus(String pickupStatus) {
-    this.pickupStatus = pickupStatus;
-}
+    public void setPickupStatus(String pickupStatus) {
+        this.pickupStatus = pickupStatus;
+    }
 }
