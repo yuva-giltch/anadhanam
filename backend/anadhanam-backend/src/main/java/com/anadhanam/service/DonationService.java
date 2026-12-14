@@ -15,13 +15,24 @@ public class DonationService {
 
     private final DonationRepository donationRepository;
     private final UserRepository userRepository;
+    private final SNSNotificationService notificationService;
     public DonationService(
         DonationRepository donationRepository,
-        UserRepository userRepository) {
+        UserRepository userRepository,
+        SNSNotificationService notificationService) {
 
     this.donationRepository = donationRepository;
     this.userRepository = userRepository;
+    this.notificationService = notificationService;
 }
+
+    private void notifyDonation(String subject, String message) {
+        try {
+            notificationService.sendNotification(subject, message);
+        } catch (Exception e) {
+            System.err.println("SNS notification failed: " + e.getMessage());
+        }
+    }
 
     public Donation createDonation(Donation donation, String donorEmail) {
 
@@ -32,6 +43,11 @@ public class DonationService {
         donation.setCreatedAt(Instant.now().toString());
 
         donationRepository.saveDonation(donation);
+
+        notifyDonation(
+                "New Food Donation - Anadhanam",
+                "A new food donation has been created: " + donation.getFoodName()
+        );
 
         return donation;
     }
@@ -62,6 +78,11 @@ public class DonationService {
         donation.setPickupStatus("PENDING");
 
         donationRepository.saveDonation(donation);
+
+        notifyDonation(
+                "Donation Claimed - Anadhanam",
+                "An NGO has claimed the donation: " + donation.getFoodName()
+        );
 
         return donation;
     }
@@ -95,6 +116,11 @@ public class DonationService {
         donation.setStatus("VOLUNTEER_ASSIGNED");
 
         donationRepository.saveDonation(donation);
+
+        notifyDonation(
+                "Volunteer Assigned - Anadhanam",
+                "A volunteer has been assigned to donation: " + donation.getFoodName()
+        );
 
         return donation;
     }
@@ -141,6 +167,14 @@ public class DonationService {
         donation.setStatus(newStatus);
 
         donationRepository.saveDonation(donation);
+
+        if ("DELIVERED".equals(newStatus)) {
+            notifyDonation(
+                    "Food Delivered - Anadhanam",
+                    "The food donation has been successfully delivered: "
+                            + donation.getFoodName()
+            );
+        }
 
         return donation;
     }
