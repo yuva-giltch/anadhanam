@@ -84,3 +84,9 @@ remains available for code quality analysis.
 The copied Spring Boot static volunteer JavaScript file is excluded
 from SonarQube duplication analysis. The original frontend source
 remains available for code quality analysis.
+
+### NGO and Volunteer Dashboard Duplication Management
+
+The copied Spring Boot static NGO and volunteer dashboard HTML files
+are excluded from SonarQube duplication analysis. The original
+frontend dashboard files remain included for code quality analysis.
