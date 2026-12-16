@@ -48,3 +48,9 @@ Anadhanam uses SonarQube Cloud to analyse source code quality.
 SonarQube Cloud duplication exclusions are configured for copied
 Spring Boot static frontend resources. Original frontend source
 files remain available for code quality analysis.
+
+### Frontend Duplication Exclusions
+
+SonarQube Cloud excludes copied Spring Boot static frontend resources
+from duplication analysis. The original frontend source files remain
+available for code quality analysis.
