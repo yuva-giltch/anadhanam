@@ -32,3 +32,13 @@ hotels and event organisers with NGOs and volunteers.
 - Automated Testing
 - Security Scanning
 - Cloud Monitoring
+
+## Code Quality Analysis
+
+Anadhanam uses SonarQube Cloud to analyse source code quality.
+
+- Code duplication detection
+- Reliability issue detection
+- Security issue detection
+- Maintainability analysis
+- Quality Gate verification
