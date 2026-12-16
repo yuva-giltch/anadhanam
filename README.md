@@ -72,3 +72,9 @@ available for code quality analysis.
 The copied Spring Boot static authentication script is excluded
 from SonarQube duplication analysis. The original frontend source
 remains available for code quality analysis.
+
+### Login Page Duplication Management
+
+The copied Spring Boot static login page is excluded from
+SonarQube duplication analysis. The original frontend source
+remains available for code quality analysis.
