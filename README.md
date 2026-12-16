@@ -60,3 +60,9 @@ available for code quality analysis.
 Copied donor dashboard resources in the Spring Boot static directory
 are excluded from SonarQube duplication analysis. Original frontend
 files remain available for analysis.
+
+### Registration Page Duplication Management
+
+The copied Spring Boot static registration page is excluded from
+SonarQube duplication analysis. The original frontend source remains
+available for code quality analysis.
