@@ -78,3 +78,9 @@ remains available for code quality analysis.
 The copied Spring Boot static login page is excluded from
 SonarQube duplication analysis. The original frontend source
 remains available for code quality analysis.
+
+### Volunteer Dashboard Duplication Management
+
+The copied Spring Boot static volunteer JavaScript file is excluded
+from SonarQube duplication analysis. The original frontend source
+remains available for code quality analysis.
