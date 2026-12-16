@@ -42,3 +42,9 @@ Anadhanam uses SonarQube Cloud to analyse source code quality.
 - Security issue detection
 - Maintainability analysis
 - Quality Gate verification
+
+### Duplication Management
+
+SonarQube Cloud duplication exclusions are configured for copied
+Spring Boot static frontend resources. Original frontend source
+files remain available for code quality analysis.
