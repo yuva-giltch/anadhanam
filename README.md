@@ -54,3 +54,9 @@ files remain available for code quality analysis.
 SonarQube Cloud excludes copied Spring Boot static frontend resources
 from duplication analysis. The original frontend source files remain
 available for code quality analysis.
+
+### Dashboard Duplication Management
+
+Copied donor dashboard resources in the Spring Boot static directory
+are excluded from SonarQube duplication analysis. Original frontend
+files remain available for analysis.
