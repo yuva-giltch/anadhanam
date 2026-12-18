@@ -3,39 +3,93 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b0f0e">
     <title>Anadhanam | Donor Dashboard</title>
     <link rel="stylesheet" href="../css/style.css">
 </head>
 
-<body class="dashboard-page">
+<body class="dashboard-page donor-dashboard">
 
 <header class="dashboard-header">
     <a href="../index.html" class="logo">🌱 Anadhanam</a>
 
     <nav>
         <a href="../index.html">Home</a>
+        <a href="#donationForm">Create Donation</a>
+        <a href="#donationList">My Donations</a>
         <a href="#" id="logoutButton" class="logout-link">Logout ↗</a>
     </nav>
 </header>
 
 <main class="dashboard-container">
 
-    <section class="dashboard-welcome">
-        <div>
-            <span class="dashboard-tag">DONOR PORTAL</span>
-            <h1>Make a difference with every meal 💚</h1>
-            <p>Share your surplus food and help bring hope to someone's table.</p>
+    <!-- Welcome and Cooking Animation -->
+    <section class="donor-hero">
+        <div class="donor-hero-content">
+            <span class="dashboard-tag">DONOR WORKSPACE</span>
+
+            <h1>Good food deserves<br>
+                <span>another chance.</span>
+            </h1>
+
+            <p>
+                Turn your surplus food into someone's happiness.
+                Every donation makes a difference.
+            </p>
+
+            <a href="#donationForm" class="donor-primary-link">
+                + Share Food Today
+            </a>
         </div>
 
-        <div class="welcome-illustration">🍱</div>
+        <div class="donor-cooking-scene" aria-label="Animated cooking illustration">
+            <div class="cooking-glow"></div>
+            <div class="cooking-spark spark-one">✦</div>
+            <div class="cooking-spark spark-two">✧</div>
+            <div class="cooking-steam steam-one"></div>
+            <div class="cooking-steam steam-two"></div>
+            <div class="cooking-chef">👨‍🍳</div>
+            <div class="cooking-pan">🍳</div>
+            <div class="cooking-food">🥘</div>
+            <div class="cooking-caption">Made with love 💚</div>
+        </div>
     </section>
 
-    <section class="dashboard-section">
+    <!-- Quick Information -->
+    <section class="donor-highlights">
+        <article class="donor-highlight-card">
+            <span class="highlight-icon">🍱</span>
+            <div>
+                <h3>Share Surplus Food</h3>
+                <p>Give extra meals a meaningful purpose.</p>
+            </div>
+        </article>
+
+        <article class="donor-highlight-card">
+            <span class="highlight-icon">🤝</span>
+            <div>
+                <h3>Connect with NGOs</h3>
+                <p>Help organizations reach people in need.</p>
+            </div>
+        </article>
+
+        <article class="donor-highlight-card">
+            <span class="highlight-icon">💚</span>
+            <div>
+                <h3>Reduce Food Waste</h3>
+                <p>Make every meal count.</p>
+            </div>
+        </article>
+    </section>
+
+    <!-- Create Donation -->
+    <section class="dashboard-section donor-form-section" id="donationFormSection">
 
         <div class="section-heading">
             <div>
+                <span class="dashboard-tag">NEW CONTRIBUTION</span>
                 <h2>Share Your Food</h2>
-                <p>Provide the details of your available food donation.</p>
+                <p>Tell us about the food you would like to donate.</p>
             </div>
             <span class="section-icon">🥗</span>
         </div>
@@ -59,16 +113,19 @@
                 <div class="form-group full-width">
                     <label for="foodDescription">Food Description</label>
                     <textarea id="foodDescription"
-                              placeholder="Describe the food..."
+                              placeholder="Describe the food, ingredients or serving details..."
                               required></textarea>
                 </div>
 
-                <div class="form-group full-width">
+                <div class="form-group full-width donor-upload-group">
                     <label for="foodImage">Food Image (Optional)</label>
-                    <input type="file"
-                           id="foodImage"
-                           accept="image/jpeg,image/png,image/webp">
-                    <small>JPG, PNG or WEBP. Maximum size: 5 MB.</small>
+                    <div class="donor-upload-box">
+                        <span>📸</span>
+                        <p>Choose a picture of your food</p>
+                        <input type="file" id="foodImage"
+                               accept="image/jpeg,image/png,image/webp">
+                        <small>JPG, PNG or WEBP · Maximum 5 MB</small>
+                    </div>
                 </div>
 
                 <div class="form-group">
@@ -96,28 +153,32 @@
                 <div class="form-group full-width">
                     <label for="pickupAddress">Pickup Address</label>
                     <textarea id="pickupAddress"
-                              placeholder="Enter complete pickup address..."
+                              placeholder="Enter the complete food pickup address..."
                               required></textarea>
                 </div>
 
             </div>
 
-            <button type="submit" class="dashboard-submit">
-                + Submit Food Donation
-            </button>
+            <div class="donor-submit-area">
+                <p>💚 Thank you for helping reduce food waste.</p>
+                <button type="submit" class="dashboard-submit">
+                    Submit Food Donation →
+                </button>
+            </div>
 
             <p id="message" class="dashboard-message" aria-live="polite"></p>
 
         </form>
-
     </section>
 
+    <!-- Donation History -->
     <section class="dashboard-section history-section">
 
         <div class="section-heading">
             <div>
+                <span class="dashboard-tag">YOUR CONTRIBUTIONS</span>
                 <h2>My Donations</h2>
-                <p>Track the food donations you've shared.</p>
+                <p>Keep track of the food you have shared.</p>
             </div>
             <span class="section-icon">📦</span>
         </div>

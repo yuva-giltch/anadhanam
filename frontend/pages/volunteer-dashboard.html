@@ -6,52 +6,129 @@
     <title>Anadhanam | Volunteer Dashboard</title>
     <link rel="stylesheet" href="../css/style.css">
 </head>
-<body class="dashboard-page">
 
-    <header class="dashboard-header">
-        <a href="../index.html" class="logo">🥗 Anadhanam</a>
+<body class="dashboard-page volunteer-dashboard">
 
-        <nav>
-            <a href="../index.html">Home</a>
-            <a href="#" id="logoutButton" class="logout-link">Logout ↗</a>
-        </nav>
-    </header>
+<header class="dashboard-header">
+    <a href="../index.html" class="logo">🥗 Anadhanam</a>
 
-    <main class="dashboard-container">
+    <nav>
+        <a href="../index.html">Home</a>
+        <a href="#assignedSection">My Deliveries</a>
+        <a href="#" id="logoutButton" class="logout-link">Logout ↗</a>
+    </nav>
+</header>
 
-        <section class="dashboard-welcome">
+<main class="dashboard-container">
+
+    <!-- VOLUNTEER HERO -->
+    <section class="volunteer-hero">
+
+        <div class="volunteer-hero-content">
+            <span class="dashboard-tag">VOLUNTEER DASHBOARD</span>
+
+            <h1>Deliver Food.<br>
+                <span>Deliver Happiness.</span>
+            </h1>
+
+            <p>
+                Every delivery makes a difference.
+                Collect donated food, deliver fresh meals,
+                and help bring smiles to people in need.
+            </p>
+
+            <a href="#assignedSection" class="volunteer-primary-link">
+                View My Pickups →
+            </a>
+        </div>
+
+        <!-- DELIVERY VEHICLE ANIMATION -->
+        <div class="volunteer-delivery-scene">
+
+            <div class="volunteer-scene-glow"></div>
+
+            <div class="volunteer-cloud cloud-one">☁️</div>
+            <div class="volunteer-cloud cloud-two">☁️</div>
+
+            <div class="volunteer-delivery-heart heart-one">💚</div>
+            <div class="volunteer-delivery-heart heart-two">✨</div>
+            <div class="volunteer-delivery-heart heart-three">💛</div>
+
+            <div class="volunteer-delivery-person">
+                <span class="volunteer-person-head">🧑</span>
+                <span class="volunteer-person-body">🦺</span>
+            </div>
+
+            <div class="volunteer-delivery-vehicle">
+                <div class="vehicle-food">🍱</div>
+                <div class="vehicle-window">🚚</div>
+                <div class="vehicle-body"></div>
+                <div class="vehicle-wheel wheel-left"></div>
+                <div class="vehicle-wheel wheel-right"></div>
+            </div>
+
+            <div class="volunteer-road"></div>
+
+            <div class="volunteer-scene-caption">
+                ❤️ Every meal delivered is a smile created
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- VOLUNTEER IMPACT CARDS -->
+    <section class="volunteer-impact-cards">
+
+        <div class="volunteer-impact-card">
+            <span>🚚</span>
+            <h3>Collect Food</h3>
+            <p>Pick up available donations from generous donors.</p>
+        </div>
+
+        <div class="volunteer-impact-card">
+            <span>🍱</span>
+            <h3>Deliver Meals</h3>
+            <p>Help transport food safely to the assigned destination.</p>
+        </div>
+
+        <div class="volunteer-impact-card">
+            <span>💚</span>
+            <h3>Spread Happiness</h3>
+            <p>Make a meaningful difference through every delivery.</p>
+        </div>
+
+    </section>
+
+    <!-- ASSIGNED DONATIONS -->
+    <section class="dashboard-section volunteer-section"
+             id="assignedSection">
+
+        <div class="section-heading">
             <div>
-                <span class="dashboard-tag">VOLUNTEER DASHBOARD</span>
-                <h1>Welcome, Food Hero! 💚</h1>
-                <p>
-                    Your time and kindness make a difference.
-                    Collect food donations and deliver hope to those in need.
-                </p>
+                <span class="dashboard-tag">YOUR RESPONSIBILITIES</span>
+                <h2>My Assigned Pickups</h2>
+                <p>Track your assigned food collections and deliveries.</p>
             </div>
 
-            <div class="welcome-illustration">🚴</div>
-        </section>
+            <span class="volunteer-section-icon">🚚</span>
+        </div>
 
-        <section class="dashboard-section">
-            <div class="section-heading">
-                <div>
-                    <span class="dashboard-tag">YOUR TASKS</span>
-                    <h2>My Assigned Pickups</h2>
-                    <p>Track your assigned donations and update delivery progress.</p>
-                </div>
-                <span>📦</span>
-            </div>
+        <div id="assignedDonations" class="donation-list">
+            Loading assigned donations...
+        </div>
 
-            <div id="assignedDonations" class="donation-list">
-                Loading assigned donations...
-            </div>
-        </section>
+    </section>
 
-        <p id="message" class="dashboard-message"></p>
+    <p id="message" class="dashboard-message"></p>
 
-    </main>
+</main>
 
-    <script src="../js/volunteer.js"></script>
+<footer class="dashboard-footer">
+    <p>🥗 Anadhanam — Rescue Food. Reduce Waste. Share Hope.</p>
+</footer>
+
+<script src="../js/volunteer.js"></script>
 
 </body>
 </html>

@@ -6,67 +6,149 @@
     <title>Anadhanam | NGO Dashboard</title>
     <link rel="stylesheet" href="../css/style.css">
 </head>
-<body class="dashboard-page">
 
-    <header class="dashboard-header">
-        <a href="../index.html" class="logo">🥗 Anadhanam</a>
+<body class="dashboard-page ngo-dashboard">
 
-        <nav>
-            <a href="../index.html">Home</a>
-            <a href="#" id="logoutButton" class="logout-link">Logout ↗</a>
-        </nav>
-    </header>
+<header class="dashboard-header">
+    <a href="../index.html" class="logo">🥗 Anadhanam</a>
 
-    <main class="dashboard-container">
+    <nav>
+        <a href="../index.html">Home</a>
+        <a href="#availableSection">Available Food</a>
+        <a href="#claimedSection">My Donations</a>
+        <a href="#" id="logoutButton" class="logout-link">Logout ↗</a>
+    </nav>
+</header>
 
-        <section class="dashboard-welcome">
+<main class="dashboard-container">
+
+    <!-- NGO HERO -->
+    <section class="ngo-hero">
+
+        <div class="ngo-hero-content">
+            <span class="dashboard-tag">NGO DASHBOARD</span>
+
+            <h1>Together, We Can<br>
+                <span>Feed More People.</span>
+            </h1>
+
+            <p>
+                Discover surplus food, connect with generous donors,
+                and coordinate volunteers to bring meals to people in need.
+            </p>
+
+            <a href="#availableSection" class="ngo-primary-link">
+                Explore Donations →
+            </a>
+        </div>
+
+        <!-- FOOD DISTRIBUTION ANIMATION -->
+        <div class="ngo-distribution-scene">
+
+            <div class="ngo-scene-glow"></div>
+
+            <div class="ngo-scene-heart heart-one">💚</div>
+            <div class="ngo-scene-heart heart-two">✨</div>
+            <div class="ngo-scene-heart heart-three">💛</div>
+
+            <div class="ngo-distribution-table">
+                <span class="ngo-food-plate">🍱</span>
+                <span class="ngo-food-bowl">🥗</span>
+            </div>
+
+            <div class="ngo-person ngo-person-left">
+                <span class="ngo-person-head">👨</span>
+                <span class="ngo-person-body">🧑🏻‍🍳</span>
+            </div>
+
+            <div class="ngo-person ngo-person-center">
+                <span class="ngo-person-head">👩</span>
+                <span class="ngo-person-body">🙋</span>
+            </div>
+
+            <div class="ngo-person ngo-person-right">
+                <span class="ngo-person-head">👧</span>
+                <span class="ngo-person-body">🧍</span>
+            </div>
+
+            <div class="ngo-scene-caption">
+                <span>❤️</span> Sharing food, spreading hope
+            </div>
+
+        </div>
+    </section>
+
+    <!-- IMPACT CARDS -->
+    <section class="ngo-impact-cards">
+
+        <div class="ngo-impact-card">
+            <span>🍲</span>
+            <h3>Rescue Food</h3>
+            <p>Collect surplus meals before they go to waste.</p>
+        </div>
+
+        <div class="ngo-impact-card">
+            <span>🤝</span>
+            <h3>Connect People</h3>
+            <p>Coordinate donors and volunteers in one place.</p>
+        </div>
+
+        <div class="ngo-impact-card">
+            <span>💚</span>
+            <h3>Create Impact</h3>
+            <p>Help deliver meals to people who need them.</p>
+        </div>
+
+    </section>
+
+    <!-- AVAILABLE DONATIONS -->
+    <section class="dashboard-section ngo-section" id="availableSection">
+
+        <div class="section-heading">
             <div>
-                <span class="dashboard-tag">NGO DASHBOARD</span>
-                <h1>Welcome, Change Maker! ❤️</h1>
-                <p>
-                    Discover available food donations, claim resources
-                    and coordinate with volunteers to feed people in need.
-                </p>
+                <span class="dashboard-tag">DISCOVER FOOD</span>
+                <h2>Available Food Donations</h2>
+                <p>Explore meals shared by generous food donors.</p>
             </div>
 
-            <div class="welcome-illustration">🤝</div>
-        </section>
+            <span class="ngo-section-icon">🍱</span>
+        </div>
 
-        <section class="dashboard-section">
-            <div class="section-heading">
-                <div>
-                    <span class="dashboard-tag">DISCOVER FOOD</span>
-                    <h2>Available Food Donations</h2>
-                    <p>Find surplus food shared by generous donors.</p>
-                </div>
-                <span>🍱</span>
+        <div id="availableDonations" class="donation-list">
+            Loading donations...
+        </div>
+
+    </section>
+
+    <!-- CLAIMED DONATIONS -->
+    <section class="dashboard-section history-section ngo-section"
+             id="claimedSection">
+
+        <div class="section-heading">
+            <div>
+                <span class="dashboard-tag">YOUR ACTIVITIES</span>
+                <h2>My Claimed Donations</h2>
+                <p>Manage your claimed food and assign volunteers.</p>
             </div>
 
-            <div id="availableDonations" class="donation-list">
-                Loading donations...
-            </div>
-        </section>
+            <span class="ngo-section-icon">🚚</span>
+        </div>
 
-        <section class="dashboard-section history-section">
-            <div class="section-heading">
-                <div>
-                    <span class="dashboard-tag">YOUR ACTIVITIES</span>
-                    <h2>My Claimed Donations</h2>
-                    <p>Manage your claimed donations and assign volunteers.</p>
-                </div>
-                <span>🚚</span>
-            </div>
+        <div id="claimedDonations" class="donation-list">
+            Loading claimed donations...
+        </div>
 
-            <div id="claimedDonations" class="donation-list">
-                Loading claimed donations...
-            </div>
-        </section>
+    </section>
 
-        <p id="message" class="dashboard-message"></p>
+    <p id="message" class="dashboard-message"></p>
 
-    </main>
+</main>
 
-    <script src="../js/ngo.js"></script>
+<footer class="dashboard-footer">
+    <p>🥗 Anadhanam — Rescue Food. Reduce Waste. Share Hope.</p>
+</footer>
+
+<script src="../js/ngo.js"></script>
 
 </body>
 </html>
