@@ -7,16 +7,11 @@ on:
     paths:
       - 'terraform/**'
       - '.github/workflows/terraform.yml'
-  pull_request:
-    branches:
-      - main
-    paths:
-      - 'terraform/**'
-      - '.github/workflows/terraform.yml'
   workflow_dispatch:
 
 permissions:
   contents: read
+  id-token: write
 
 jobs:
   terraform:
@@ -33,6 +28,15 @@ jobs:
 
       - name: Setup Terraform
         uses: hashicorp/setup-terraform@v3
+
+      - name: Configure AWS Credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::318463846291:role/Anadhanam-GitHubActions-Terraform-Role
+          aws-region: us-east-2
+
+      - name: Verify AWS Identity
+        run: aws sts get-caller-identity
 
       - name: Terraform Format Check
         run: terraform fmt -check -recursive
