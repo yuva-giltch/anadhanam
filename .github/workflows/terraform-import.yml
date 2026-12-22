@@ -1,0 +1,60 @@
+name: Terraform Import Existing Infrastructure
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  terraform-import:
+    name: Import Existing DynamoDB Tables
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: terraform
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+
+      - name: Configure AWS Credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::318463846291:role/Anadhanam-GitHubActions-Terraform-Role
+          aws-region: us-east-2
+
+      - name: Verify AWS Identity
+        run: aws sts get-caller-identity
+
+      - name: Terraform Initialize
+        run: terraform init -input=false
+
+      - name: Import Existing DynamoDB Tables
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          if ! terraform state list | grep -Fxq 'aws_dynamodb_table.anadhanam_users'; then
+            terraform import -input=false \
+              aws_dynamodb_table.anadhanam_users \
+              AnadhanamUsers
+          else
+            echo "AnadhanamUsers is already imported."
+          fi
+
+          if ! terraform state list | grep -Fxq 'aws_dynamodb_table.anadhanam_donations'; then
+            terraform import -input=false \
+              aws_dynamodb_table.anadhanam_donations \
+              AnadhanamDonations
+          else
+            echo "AnadhanamDonations is already imported."
+          fi
+
+      - name: Verify Terraform State
+        run: terraform state list
