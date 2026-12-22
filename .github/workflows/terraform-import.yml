@@ -58,3 +58,6 @@ jobs:
 
       - name: Verify Terraform State
         run: terraform state list
+
+      - name: Terraform Plan Review
+        run: terraform plan -input=false -no-color
