@@ -9,7 +9,7 @@ pipeline {
     stages {
         stage('Checkout') {
             steps {
-                echo 'Anadhanam source code checkout'
+                echo 'Checking out Anadhanam source code'
                 checkout scm
             }
         }
@@ -25,7 +25,9 @@ pipeline {
 
         stage('Build') {
             steps {
-                sh 'MAVEN_OPTS="-Xmx256m" mvn -B -DskipTests clean package'
+                dir('backend/anadhanam-backend') {
+                    sh 'MAVEN_OPTS="-Xmx256m" mvn -B -DskipTests clean package'
+                }
             }
         }
     }
