@@ -44,6 +44,24 @@ pipeline {
                 }
             }
         }
+
+        stage('Trivy Security Scan') {
+            steps {
+                sh '''
+                    docker run --rm \
+                      -v /var/run/docker.sock:/var/run/docker.sock \
+                      -v trivy-cache:/root/.cache/ \
+                      aquasec/trivy:latest image \
+                      --timeout 15m \
+                      --format table \
+                      --ignore-unfixed \
+                      --pkg-types os,library \
+                      --severity CRITICAL,HIGH,MEDIUM \
+                      --exit-code 0 \
+                      anadhanam-backend:latest
+                '''
+            }
+        }
     }
 
     post {
