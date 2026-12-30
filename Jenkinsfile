@@ -26,7 +26,7 @@ pipeline {
         stage('Build and Test') {
     steps {
         dir('backend/anadhanam-backend') {
-            withEnv(['JWT_SECRET=anadhanam-ci-test-only-secret-12345678901234567890']) {
+            withEnv(['JWT_SECRET=MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY=']) {
                 sh 'MAVEN_OPTS="-Xmx256m" mvn -B clean verify'
             }
         }
