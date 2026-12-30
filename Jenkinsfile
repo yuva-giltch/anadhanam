@@ -24,14 +24,26 @@ pipeline {
         }
 
         stage('Build and Test') {
-    steps {
-        dir('backend/anadhanam-backend') {
-            withEnv(['JWT_SECRET=MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY=']) {
-                sh 'MAVEN_OPTS="-Xmx256m" mvn -B clean verify'
+            steps {
+                dir('backend/anadhanam-backend') {
+                    withEnv(['JWT_SECRET=MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY=']) {
+                        sh 'MAVEN_OPTS="-Xmx256m" mvn -B clean verify'
+                    }
+                }
             }
         }
-    }
-}
+
+        stage('Build Docker Image') {
+            steps {
+                dir('backend/anadhanam-backend') {
+                    sh '''
+                        docker build \
+                          -t anadhanam-backend:${BUILD_NUMBER} \
+                          -t anadhanam-backend:latest .
+                    '''
+                }
+            }
+        }
     }
 
     post {
