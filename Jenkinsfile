@@ -23,13 +23,15 @@ pipeline {
             }
         }
 
-        stage('Build') {
-            steps {
-                dir('backend/anadhanam-backend') {
-                    sh 'MAVEN_OPTS="-Xmx256m" mvn -B -DskipTests clean package'
-                }
+        stage('Build and Test') {
+    steps {
+        dir('backend/anadhanam-backend') {
+            withEnv(['JWT_SECRET=anadhanam-ci-test-only-secret-12345678901234567890']) {
+                sh 'MAVEN_OPTS="-Xmx256m" mvn -B clean verify'
             }
         }
+    }
+}
     }
 
     post {
